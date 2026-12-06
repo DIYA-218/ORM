@@ -1,5 +1,5 @@
 # Ex02 Django ORM Web Application
-## Date: 
+## Date: 06-12-26
 
 ## AIM
 To develop a Django Application to store and retrieve data from a Vehicle Service Database platform using Object Relational Mapping(ORM).
@@ -31,11 +31,40 @@ Apply the migration files of the created app to the database
 Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
+```
+admin.py
 
+from django.contrib import admin
+from .models import FoodItem
+
+@admin.register(FoodItem)
+class FoodItemAdmin(admin.ModelAdmin):
+    list_display = ("item_id", "name", "restaurant", "category", "price", "is_available")
+
+models.py
+
+from django.db import models
+
+class FoodItem(models.Model):
+    item_id = models.AutoField(primary_key=True)
+    name = models.CharField(max_length=100)
+    restaurant = models.CharField(max_length=100)
+    category = models.CharField(max_length=50)
+    price = models.DecimalField(max_digits=7, decimal_places=2)
+    is_available = models.BooleanField(default=True)
+
+    class Meta:
+        db_table = "food_items"
+
+    def __str__(self):
+        return self.name
+
+```
 
 
 ## OUTPUT
 
+![alt text](<Screenshot 2026-12-06 103631.png>)
 
 
 ## RESULT
